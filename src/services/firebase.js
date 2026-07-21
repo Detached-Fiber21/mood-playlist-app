@@ -9,12 +9,12 @@ import { getFirestore }  from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
-  apiKey: "AIzaSyCIcvN1iwsRUGXkC1h6X2Z-ynP49Y9pvSY",
-  authDomain: "mood-playlist-app-59e7b.firebaseapp.com",
-  projectId: "mood-playlist-app-59e7b",
-  storageBucket: "mood-playlist-app-59e7b.firebasestorage.app",
-  messagingSenderId: "883352361782",
-  appId: "1:883352361782:web:2b3b394397e90c4d723197"
+  apiKey: process.env.REACT_APP_FIREBASE_API_KEY,
+  authDomain: process.env.REACT_APP_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.REACT_APP_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.REACT_APP_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.REACT_APP_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.REACT_APP_FIREBASE_APP_ID
 };
 
 // Initialize Firebase
