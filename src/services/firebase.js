@@ -1,6 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
-import { getFirestore }  from "firebase/firestore";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, where }  from "firebase/firestore";
 
 // Import the functions you need from the SDKs you need
 //import { initializeApp } from "firebase/app";
@@ -31,4 +31,30 @@ export async function signInWithGoogle() {
 
 export async function logOut() {
   await signOut(auth);
+}
+
+export async function saveToPlaylist(userId, mood, video) {
+  await addDoc(collection(db, "playlists"), {
+    userId,
+    mood,
+    videoId: video.id,
+    title: video.title,
+    channel: video.channel,
+    thumbnail: video.thumbnail,
+    addedAt: new Date()
+  });
+}
+
+export async function getPlaylist(userId, mood) {
+  const q = query(
+    collection(db, "playlists"),
+    where("userId", "==", userId),
+    where("mood", "==", mood)
+  );
+  const snapshot = await getDocs(q);
+  return snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+}
+
+export async function removeFromPlaylist(docId) {
+  await deleteDoc(doc(db, "playlists", docId));
 }
