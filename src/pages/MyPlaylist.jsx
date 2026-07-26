@@ -20,10 +20,11 @@ function MyPlaylist({ user, onBack }) {
 
   const current = moods.find((m) => m.id === selectedMood);
 
-  useEffect(() => {
+ useEffect(() => {
     loadSongs();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedMood]);
-
+  
   async function loadSongs() {
     setLoading(true);
     const results = await getPlaylist(user.uid, selectedMood);

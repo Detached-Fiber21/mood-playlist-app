@@ -69,11 +69,6 @@ function MoodPicker({ user,onViewPlaylist }) {
     setLoading(false);
   }
 
-  // Add song to playlist (Firebase coming next!)
-  function addToPlaylist(video) {
-    console.log("Adding:", video.title, "to", current?.label, "playlist");
-    alert(`✅ Added "${video.title}" to your ${current?.label} playlist!`);
-  }
 
   async function addToPlaylist(video) {
   try {
