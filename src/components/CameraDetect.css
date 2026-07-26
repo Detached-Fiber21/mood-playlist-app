@@ -1,0 +1,64 @@
+.camera-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.camera-box {
+  background: white;
+  border-radius: 20px;
+  padding: 2rem;
+  text-align: center;
+  width: 90%;
+  max-width: 480px;
+}
+
+.camera-box h3 {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #333;
+}
+
+.camera-box p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+
+.camera-feed {
+  width: 100%;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+  display: none;
+}
+
+.camera-feed.visible { display: block; }
+
+.camera-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-btn {
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  background: #E1F5EE;
+  color: #085041;
+  transition: all 0.2s;
+}
+
+.cam-btn:hover { opacity: 0.85; }
+.cam-btn.detect { background: #085041; color: white; }
+.cam-btn.cancel { background: #f5f5f5; color: #666; }
+.cam-btn:disabled { opacity: 0.5; cursor: not-allowed; }

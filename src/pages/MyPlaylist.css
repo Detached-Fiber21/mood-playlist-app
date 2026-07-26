@@ -1,0 +1,80 @@
+.playlist-page {
+  min-height: 100vh;
+  padding: 2rem;
+  transition: background 0.6s ease, color 0.6s ease;
+  font-family: sans-serif;
+}
+
+h1 { font-size: 28px; font-weight: 600; margin-bottom: 6px; }
+.subtitle { font-size: 15px; opacity: 0.8; margin-bottom: 1.5rem; }
+
+.mood-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 2rem;
+}
+
+.mood-tab {
+  padding: 8px 16px;
+  border-radius: 20px;
+  border: 2px solid rgba(255,255,255,0.4);
+  background: rgba(255,255,255,0.25);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: inherit;
+  transition: all 0.2s;
+}
+
+.mood-tab.active {
+  background: rgba(255,255,255,0.5);
+  border-color: rgba(255,255,255,0.8);
+}
+
+.mood-tab:hover { background: rgba(255,255,255,0.4); }
+
+.empty-state {
+  text-align: center;
+  padding: 3rem;
+  opacity: 0.7;
+  font-size: 15px;
+}
+
+.song-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.song-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255,255,255,0.3);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.song-card img {
+  width: 120px;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.song-info { flex: 1; }
+.song-title { font-size: 14px; font-weight: 500; margin-bottom: 4px; }
+.song-channel { font-size: 13px; opacity: 0.7; }
+
+.remove-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255,255,255,0.4);
+  cursor: pointer;
+  font-size: 13px;
+  color: inherit;
+  flex-shrink: 0;
+}
+
+.remove-btn:hover { background: rgba(255,0,0,0.15); }

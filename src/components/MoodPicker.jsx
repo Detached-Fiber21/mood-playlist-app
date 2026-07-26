@@ -1,12 +1,13 @@
 import { useState } from "react";
 import { fetchPlaylist,searchSongs } from "../services/youtube";
-import { logOut } from "../services/firebase";
+import { logOut ,saveToPlaylist} from "../services/firebase";
 import "./MoodPicker.css";
+import CameraDetect from "./CameraDetect";
 
 const moods = [
   { id: "happy",     emoji: "😄", label: "Happy",     color: "#FAEEDA", text: "#633806" },
   { id: "sad",       emoji: "😢", label: "Sad",       color: "#E6F1FB", text: "#0C447C" },
-  { id: "energetic", emoji: "⚡", label: "Energetic", color: "#FCEBEB", text: "#791F1F" },
+  { id: "energetic", emoji: "⚡", label: "Energetic", color: "#FCEBEB", text: "#853232" },
   { id: "calm",      emoji: "😌", label: "Calm",      color: "#E1F5EE", text: "#085041" },
   { id: "angry",     emoji: "😤", label: "Angry",     color: "#FAECE7", text: "#712B13" },
   { id: "romantic",  emoji: "💖", label: "Romantic",  color: "#FBEAF0", text: "#72243E" },
@@ -14,7 +15,10 @@ const moods = [
   { id: "nostalgic", emoji: "🌅", label: "Nostalgic", color: "#F1EFE8", text: "#444441" },
 ];
 
-function MoodPicker({ user }) {
+
+
+
+function MoodPicker({ user,onViewPlaylist }) {
   const [selectedMood, setSelectedMood] = useState(null);
   const [showOptions, setShowOptions] = useState(false);
   const [activeTab, setActiveTab] = useState(null);
@@ -22,6 +26,7 @@ function MoodPicker({ user }) {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchResults, setSearchResults] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [showCamera, setShowCamera] = useState(false);
 
   const current = moods.find((m) => m.id === selectedMood);
 
@@ -33,6 +38,11 @@ function MoodPicker({ user }) {
     setVideos([]);
     setSearchResults([]);
   }
+
+  function handleMoodDetected(mood) {
+  setShowCamera(false);
+  handleMoodClick(mood);
+}
 
   // Step 2a — user picks "Get Suggestions"
   async function handleSuggestions() {
@@ -65,6 +75,16 @@ function MoodPicker({ user }) {
     alert(`✅ Added "${video.title}" to your ${current?.label} playlist!`);
   }
 
+  async function addToPlaylist(video) {
+  try {
+    await saveToPlaylist(user.uid, selectedMood, video);
+    alert(`✅ Added "${video.title}" to your ${current?.label} playlist!`);
+  } catch (err) {
+    console.error("Error saving:", err);
+    alert("❌ Couldn't save the song. Try again!");
+  }
+}
+
   return (
     <div
       className="mood-app"
@@ -76,12 +96,18 @@ function MoodPicker({ user }) {
       {/* TOP BAR */}
       <div className="topbar">
         <p>Hi, {user.displayName} 👋</p>
-        <button onClick={logOut}>Sign Out</button>
+        <div style={{ display: "flex", gap: "8px" }}>
+          <button onClick={onViewPlaylist}>🎵 My Playlist</button>
+          <button onClick={logOut}>Sign Out</button>
+        </div>
       </div>
 
       {/* MOOD GRID — always visible */}
       <h1>How are you feeling?</h1>
       <p className="subtitle">Pick a mood to get started</p>
+      <button className="camera-trigger" onClick={() => setShowCamera(true)}>
+  📷 Detect My Mood Automatically
+</button>
       <div className="mood-grid">
         {moods.map((mood) => (
           <button
@@ -93,6 +119,12 @@ function MoodPicker({ user }) {
             <span>{mood.label}</span>
           </button>
         ))}
+        {showCamera && (
+  <CameraDetect
+    onMoodDetected={handleMoodDetected}
+    onClose={() => setShowCamera(false)}
+  />
+)}
       </div>
 
       {/* STEP 2 — Two options */}
